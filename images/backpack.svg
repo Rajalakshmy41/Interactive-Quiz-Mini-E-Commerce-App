@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="UrbanPack Tech Backpack">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="pack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="pocket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="325" cy="70" r="58" fill="#bae6fd" opacity="0.45"/>
+  <circle cx="70" cy="238" r="46" fill="#bfdbfe" opacity="0.45"/>
+  <ellipse cx="200" cy="256" rx="88" ry="14" fill="url(#shadow)"/>
+  <!-- Top carry handle -->
+  <path d="M174 74 C174 44, 226 44, 226 74" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+  <!-- Side pockets -->
+  <rect x="116" y="160" width="22" height="70" rx="10" fill="#1e293b"/>
+  <rect x="262" y="160" width="22" height="70" rx="10" fill="#1e293b"/>
+  <!-- Main backpack body -->
+  <rect x="128" y="66" width="144" height="182" rx="44" fill="url(#pack)"/>
+  <!-- Top zipper line -->
+  <path d="M142 112 Q200 94 258 112" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-dasharray="6 4"/>
+  <!-- Front organizer pocket -->
+  <rect x="148" y="144" width="104" height="86" rx="22" fill="url(#pocket)"/>
+  <rect x="164" y="162" width="72" height="4" rx="2" fill="#60a5fa"/>
+  <rect x="220" y="159" width="10" height="10" rx="2" fill="#cbd5e1"/>
+  <!-- Minimalist emblem patch -->
+  <rect x="184" y="114" width="32" height="16" rx="5" fill="#e0f2fe"/>
+  <rect x="190" y="120" width="20" height="4" rx="2" fill="#2563eb"/>
+</svg>

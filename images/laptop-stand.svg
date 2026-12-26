@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="SkyDock Laptop Stand">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="320" cy="65" r="55" fill="#bfdbfe" opacity="0.45"/>
+  <circle cx="72" cy="238" r="48" fill="#bae6fd" opacity="0.4"/>
+  <ellipse cx="200" cy="248" rx="110" ry="15" fill="url(#shadow)"/>
+  <!-- Stand base -->
+  <path d="M120 228 L278 228 L292 238 L108 238 Z" fill="url(#alu)"/>
+  <!-- Stand angled arm -->
+  <path d="M168 228 L236 160 L254 166 L194 228 Z" fill="#94a3b8"/>
+  <!-- Laptop tray -->
+  <path d="M108 168 L286 144 L290 156 L112 180 Z" fill="url(#alu)"/>
+  <rect x="108" y="162" width="12" height="16" rx="4" fill="#64748b"/>
+  <!-- Minimalist laptop on stand -->
+  <g transform="rotate(-8 200 130)">
+    <rect x="128" y="54" width="150" height="100" rx="10" fill="#1e293b"/>
+    <rect x="136" y="62" width="134" height="82" rx="5" fill="url(#screen)"/>
+    <!-- Abstract UI lines on screen -->
+    <rect x="148" y="76" width="54" height="8" rx="4" fill="#93c5fd" opacity="0.8"/>
+    <rect x="148" y="92" width="106" height="6" rx="3" fill="#ffffff" opacity="0.35"/>
+    <rect x="148" y="106" width="32" height="28" rx="5" fill="#ffffff" opacity="0.2"/>
+    <rect x="188" y="106" width="32" height="28" rx="5" fill="#60a5fa" opacity="0.55"/>
+    <rect x="228" y="106" width="30" height="28" rx="5" fill="#ffffff" opacity="0.2"/>
+    <!-- Laptop base edge -->
+    <rect x="116" y="152" width="174" height="10" rx="5" fill="#cbd5e1"/>
+  </g>
+</svg>

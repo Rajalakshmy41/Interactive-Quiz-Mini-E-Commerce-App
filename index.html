@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueCart — Interactive Mini E-Commerce App</title>
+  <meta name="description" content="A modern, responsive mini e-commerce web application built with HTML5, CSS3, and Vanilla JavaScript featuring a dynamic product catalog, search, filters, LocalStorage shopping cart, and checkout preview modal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================== Navigation Bar ======================== -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="BlueCart Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </span>
+        <span class="brand-text">Blue<span>Cart</span></span>
+      </a>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li>
+          <a href="#cart" class="nav-link nav-cart-link">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span>Cart</span>
+            <span class="cart-badge" id="navCartCount" aria-label="Items in cart">0</span>
+          </a>
+        </li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================== Hero / Home Section ======================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">Internship Project 05 &bull; Modern Online Store</span>
+          <h1>Smart Tech &amp; Essentials, <span>Delivered Simply.</span></h1>
+          <p class="hero-subtitle">
+            Explore curated audio gear, wearables, accessories, and everyday lifestyle essentials.
+            Search instantly, filter by category, and manage your shopping cart with automatic
+            LocalStorage saving.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary btn-lg">
+              Shop Products
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#cart" class="btn btn-outline btn-lg">
+              View Cart (<span id="heroCartCount">0</span>)
+            </a>
+          </div>
+
+          <div class="hero-stats" role="list" aria-label="Store highlights">
+            <div class="stat-item" role="listitem">
+              <strong>10</strong>
+              <span>Curated Products</span>
+            </div>
+            <div class="stat-item" role="listitem">
+              <strong>4</strong>
+              <span>Smart Categories</span>
+            </div>
+            <div class="stat-item" role="listitem">
+              <strong>Free</strong>
+              <span>Demo Shipping</span>
+            </div>
+            <div class="stat-item" role="listitem">
+              <strong>Saved</strong>
+              <span>LocalStorage Cart</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual showcase card -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="showcase-card showcase-main">
+            <img src="images/headphones.svg" alt="" />
+            <div class="showcase-info">
+              <span class="showcase-tag">Featured</span>
+              <h3>AeroSound Wireless Headphones</h3>
+              <p>$89.99</p>
+            </div>
+          </div>
+          <div class="showcase-card showcase-float showcase-float-top">
+            <img src="images/smartwatch.svg" alt="" />
+            <div>
+              <strong>ChronoFit Watch</strong>
+              <span>$129.99</span>
+            </div>
+          </div>
+          <div class="showcase-card showcase-float showcase-float-bottom">
+            <img src="images/earbuds.svg" alt="" />
+            <div>
+              <strong>ClearPod Earbuds</strong>
+              <span>$59.99</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Products Section ======================== -->
+    <section class="section products-section" id="products" aria-labelledby="productsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Our Catalog</span>
+            <h2 id="productsHeading">Explore Products</h2>
+          </div>
+          <p class="results-count" id="resultsCount" aria-live="polite">Showing 0 products</p>
+        </div>
+
+        <!-- Search and Category Filter Controls -->
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search products by name..."
+              aria-label="Search products by name"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="search-clear"
+              aria-label="Clear search"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+
+          <div
+            class="category-filters"
+            id="categoryFilters"
+            role="group"
+            aria-label="Filter products by category"
+          >
+            <!-- Dynamically populated by script.js -->
+          </div>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Product cards are rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty search / filter state -->
+        <div class="empty-state" id="noProductsMessage" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M8 11h6" />
+            </svg>
+          </div>
+          <h3>No matching products found</h3>
+          <p>Try searching with a different keyword or select another category.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== Shopping Cart Section ======================== -->
+    <section class="section cart-section" id="cart" aria-labelledby="cartHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Your Bag</span>
+            <h2 id="cartHeading">Shopping Cart</h2>
+          </div>
+          <button
+            type="button"
+            class="btn btn-danger-outline btn-sm"
+            id="clearCartBtn"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+            Clear Cart
+          </button>
+        </div>
+
+        <div class="cart-layout">
+          <!-- Cart Items List -->
+          <div class="cart-items-panel">
+            <div class="cart-items" id="cartItems">
+              <!-- Dynamically rendered by script.js -->
+            </div>
+
+            <!-- Empty Cart Message -->
+            <div class="empty-state empty-cart" id="emptyCartMessage">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
+              </div>
+              <h3>Your shopping cart is empty</h3>
+              <p>Looks like you haven't added any items yet. Browse our catalog to find something great.</p>
+              <a href="#products" class="btn btn-primary">Browse Products</a>
+            </div>
+          </div>
+
+          <!-- Order Summary Card -->
+          <aside class="cart-summary" aria-label="Order Summary">
+            <h3>Order Summary</h3>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Total Items</span>
+                <strong id="summaryItemCount">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="summarySubtotal">$0.00</strong>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <span class="free-badge">Free</span>
+              </div>
+              <hr class="summary-divider" />
+              <div class="summary-row summary-total">
+                <span>Total Price</span>
+                <strong id="summaryTotal">$0.00</strong>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-block btn-lg"
+              id="checkoutBtn"
+              disabled
+            >
+              Proceed to Checkout
+            </button>
+
+            <p class="summary-note">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              Demo checkout only — no real payment is processed.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== About Section ======================== -->
+    <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">About This Project</span>
+          <h2 id="aboutHeading">Built for Speed, Clarity &amp; Simplicity</h2>
+          <p class="section-subtitle">
+            BlueCart is an interactive mini e-commerce web application created with pure HTML5,
+            CSS3, and Vanilla JavaScript as Internship Project 05.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </div>
+            <h3>Dynamic Catalog</h3>
+            <p>All product cards, images, prices, and category filters are generated dynamically from JavaScript objects.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </div>
+            <h3>Instant Search &amp; Filters</h3>
+            <p>Find items quickly by name or filter across Audio, Wearables, Accessories, and Lifestyle categories.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+            </div>
+            <h3>Persistent Cart</h3>
+            <p>Your cart items and quantities stay saved in browser LocalStorage even after refreshing the page.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h3>Checkout Preview</h3>
+            <p>Review selected items, quantities, and total amount inside a clean modal before confirming your demo order.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== Footer ======================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </span>
+          <span class="brand-text">Blue<span>Cart</span></span>
+        </a>
+        <p class="footer-desc">
+          Interactive Mini E-Commerce Web Application built with HTML5, CSS3, and Vanilla JavaScript
+          for Internship Project 05.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#cart">Shopping Cart</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Technologies</h4>
+        <ul>
+          <li>HTML5 Semantic Markup</li>
+          <li>CSS3 Responsive Grid</li>
+          <li>Vanilla JavaScript (ES6+)</li>
+          <li>Browser LocalStorage API</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="currentYear">2026</span> BlueCart &bull; Internship Project 05. All rights reserved (Demo Store).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== Checkout Preview Modal ======================== -->
+  <div
+    class="modal-overlay"
+    id="checkoutModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button
+        type="button"
+        class="modal-close"
+        id="closeModalBtn"
+        aria-label="Close checkout modal"
+      >
+        &times;
+      </button>
+
+      <!-- Step 1: Checkout Preview -->
+      <div id="checkoutPreviewView">
+        <div class="modal-header">
+          <span class="section-eyebrow">Checkout Preview</span>
+          <h2 id="modalTitle">Review Your Order</h2>
+          <p class="modal-subtitle">Confirm your items below. This is a simulated checkout — no real payment will be charged.</p>
+        </div>
+
+        <div class="modal-items-list" id="checkoutItemsList">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <div class="modal-totals">
+          <div class="summary-row">
+            <span>Total Items</span>
+            <strong id="modalItemCount">0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span class="free-badge">Free</span>
+          </div>
+          <hr class="summary-divider" />
+          <div class="summary-row summary-total">
+            <span>Total Amount</span>
+            <strong id="modalTotalAmount">$0.00</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelCheckoutBtn">Back to Cart</button>
+          <button type="button" class="btn btn-primary btn-lg" id="placeOrderBtn">
+            Place Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Order Confirmation View -->
+      <div id="orderConfirmationView" class="confirmation-view" hidden>
+        <div class="confirm-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2>Order Placed Successfully!</h2>
+        <p class="confirmation-text">
+          Thank you for shopping with <strong>BlueCart</strong>. Your demo order has been confirmed
+          and your cart has been cleared.
+        </p>
+
+        <div class="confirmation-details">
+          <div class="confirm-row">
+            <span>Order ID</span>
+            <strong id="confirmOrderId">BC-0000</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Items Ordered</span>
+            <strong id="confirmItemCount">0</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Total Paid (Demo)</span>
+            <strong id="confirmTotalAmount">$0.00</strong>
+          </div>
+          <div class="confirm-row">
+            <span>Order Date</span>
+            <strong id="confirmDate">—</strong>
+          </div>
+        </div>
+
+        <p class="demo-disclaimer">Note: This is a demonstration project. No real payment was processed.</p>
+
+        <button type="button" class="btn btn-primary btn-lg" id="continueShoppingBtn">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== Toast Notifications ======================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

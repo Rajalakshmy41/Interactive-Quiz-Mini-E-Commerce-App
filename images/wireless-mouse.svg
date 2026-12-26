@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="SwiftGlide Wireless Mouse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="mouse" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="80" cy="68" r="56" fill="#bae6fd" opacity="0.45"/>
+  <circle cx="330" cy="232" r="52" fill="#bfdbfe" opacity="0.45"/>
+  <!-- Motion trails -->
+  <path d="M96 150 L122 150" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <path d="M84 168 L116 168" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M104 186 L124 186" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="205" cy="242" rx="76" ry="15" fill="url(#shadow)"/>
+  <!-- Mouse body -->
+  <g transform="rotate(8 205 150)">
+    <rect x="148" y="60" width="114" height="176" rx="57" fill="url(#mouse)" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- Left/right split seam -->
+    <line x1="205" y1="62" x2="205" y2="132" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Scroll wheel -->
+    <rect x="197" y="88" width="16" height="34" rx="8" fill="#1e3a8a"/>
+    <rect x="201" y="94" width="8" height="12" rx="4" fill="#60a5fa"/>
+    <!-- DPI indicator LED -->
+    <circle cx="205" cy="144" r="4" fill="#2563eb"/>
+    <!-- Side blue grip -->
+    <path d="M148 134 C140 162, 140 186, 152 206" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+    <!-- Subtle brand arc -->
+    <path d="M188 192 Q205 204 222 192" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+  </g>
+</svg>

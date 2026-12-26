@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="VoltMax Power Bank 20000mAh">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="80" cy="230" r="52" fill="#bfdbfe" opacity="0.45"/>
+  <circle cx="325" cy="70" r="58" fill="#bae6fd" opacity="0.45"/>
+  <ellipse cx="200" cy="252" rx="82" ry="14" fill="url(#shadow)"/>
+  <!-- USB cable curve -->
+  <path d="M238 66 C290 66, 292 175, 250 175" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+  <!-- Power bank body -->
+  <rect x="136" y="54" width="128" height="190" rx="22" fill="url(#shell)"/>
+  <!-- Side metallic accent -->
+  <rect x="142" y="60" width="12" height="178" rx="6" fill="#3b82f6" opacity="0.22"/>
+  <!-- Top ports bar -->
+  <rect x="158" y="48" width="22" height="8" rx="3" fill="#475569"/>
+  <rect x="190" y="48" width="22" height="8" rx="3" fill="#475569"/>
+  <rect x="224" y="48" width="16" height="8" rx="3" fill="#38bdf8"/>
+  <!-- Digital display panel -->
+  <rect x="164" y="92" width="72" height="44" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="200" y="121" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#38bdf8" text-anchor="middle">96%</text>
+  <!-- Lightning bolt icon -->
+  <polygon points="204,158 186,188 199,188 195,212 215,180 201,180" fill="#60a5fa"/>
+  <text x="200" y="230" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle" letter-spacing="1.6">20000 mAh</text>
+</svg>
